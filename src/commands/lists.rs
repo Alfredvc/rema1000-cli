@@ -1,9 +1,9 @@
-use anyhow::Result;
-use chrono::Utc;
-use uuid::Uuid;
 use crate::cli::ListsCommands;
 use crate::client::{ApiGroup, Client};
 use crate::output::Output;
+use anyhow::Result;
+use chrono::Utc;
+use uuid::Uuid;
 
 pub async fn run(cmd: &ListsCommands, client: &mut Client, output: &Output) -> Result<()> {
     match cmd {

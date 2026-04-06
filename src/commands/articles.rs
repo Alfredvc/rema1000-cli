@@ -1,7 +1,7 @@
-use anyhow::Result;
 use crate::cli::ArticlesCommands;
 use crate::client::{ApiGroup, Client};
 use crate::output::Output;
+use anyhow::Result;
 
 pub async fn run(cmd: &ArticlesCommands, client: &mut Client, output: &Output) -> Result<()> {
     match cmd {

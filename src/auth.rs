@@ -38,14 +38,13 @@ pub async fn refresh_firebase_token(
         .context("Failed to refresh Firebase token")?;
 
     let status = resp.status();
-    let body: serde_json::Value = resp.json().await.context("Failed to parse refresh response")?;
+    let body: serde_json::Value = resp
+        .json()
+        .await
+        .context("Failed to parse refresh response")?;
 
     if !status.is_success() {
-        anyhow::bail!(
-            "Firebase token refresh failed ({}): {}",
-            status,
-            body
-        );
+        anyhow::bail!("Firebase token refresh failed ({}): {}", status, body);
     }
 
     Ok(FirebaseTokens {
@@ -61,18 +60,12 @@ pub async fn refresh_firebase_token(
             .as_str()
             .and_then(|s| s.parse().ok())
             .unwrap_or(3600),
-        local_id: body["user_id"]
-            .as_str()
-            .unwrap_or("")
-            .to_string(),
+        local_id: body["user_id"].as_str().unwrap_or("").to_string(),
         phone_number: String::new(), // Not returned by refresh endpoint
     })
 }
 
-pub async fn refresh_rema_token(
-    http: &reqwest::Client,
-    refresh_token: &str,
-) -> Result<RemaTokens> {
+pub async fn refresh_rema_token(http: &reqwest::Client, refresh_token: &str) -> Result<RemaTokens> {
     let resp = http
         .post(TOKEN_URL)
         .header("Content-Type", "application/x-www-form-urlencoded")
@@ -85,14 +78,13 @@ pub async fn refresh_rema_token(
         .context("Failed to refresh REMA token")?;
 
     let status = resp.status();
-    let body: serde_json::Value = resp.json().await.context("Failed to parse refresh response")?;
+    let body: serde_json::Value = resp
+        .json()
+        .await
+        .context("Failed to parse refresh response")?;
 
     if !status.is_success() {
-        anyhow::bail!(
-            "REMA token refresh failed ({}): {}",
-            status,
-            body
-        );
+        anyhow::bail!("REMA token refresh failed ({}): {}", status, body);
     }
 
     Ok(RemaTokens {
@@ -104,9 +96,7 @@ pub async fn refresh_rema_token(
             .as_str()
             .context("Missing refresh_token in refresh response")?
             .to_string(),
-        expires_in: body["expires_in"]
-            .as_i64()
-            .unwrap_or(3600),
+        expires_in: body["expires_in"].as_i64().unwrap_or(3600),
     })
 }
 
@@ -173,7 +163,10 @@ pub async fn login() -> Result<TokenStore> {
 
     tokio::spawn(async move {
         while let Some(event) = responses.next().await {
-            if event.response.url.contains("accounts:signInWithPhoneNumber")
+            if event
+                .response
+                .url
+                .contains("accounts:signInWithPhoneNumber")
                 && event.response.status == 200
             {
                 ids_for_response.lock().await.push(event.request_id.clone());
@@ -195,30 +188,16 @@ pub async fn login() -> Result<TokenStore> {
                     .execute(GetResponseBodyParams::new(event.request_id.clone()))
                     .await
                 {
-                    if let Ok(body) =
-                        serde_json::from_str::<serde_json::Value>(&resp.result.body)
-                    {
+                    if let Ok(body) = serde_json::from_str::<serde_json::Value>(&resp.result.body) {
                         let tokens = FirebaseTokens {
-                            id_token: body["idToken"]
-                                .as_str()
-                                .unwrap_or("")
-                                .to_string(),
-                            refresh_token: body["refreshToken"]
-                                .as_str()
-                                .unwrap_or("")
-                                .to_string(),
+                            id_token: body["idToken"].as_str().unwrap_or("").to_string(),
+                            refresh_token: body["refreshToken"].as_str().unwrap_or("").to_string(),
                             expires_in: body["expiresIn"]
                                 .as_str()
                                 .and_then(|s| s.parse().ok())
                                 .unwrap_or(3600),
-                            local_id: body["localId"]
-                                .as_str()
-                                .unwrap_or("")
-                                .to_string(),
-                            phone_number: body["phoneNumber"]
-                                .as_str()
-                                .unwrap_or("")
-                                .to_string(),
+                            local_id: body["localId"].as_str().unwrap_or("").to_string(),
+                            phone_number: body["phoneNumber"].as_str().unwrap_or("").to_string(),
                         };
                         *firebase_for_loading.lock().await = Some(tokens);
                     }
@@ -238,8 +217,7 @@ pub async fn login() -> Result<TokenStore> {
                 && event.request.url.contains("code=")
             {
                 if let Ok(url) = url::Url::parse(&event.request.url) {
-                    let params: std::collections::HashMap<_, _> =
-                        url.query_pairs().collect();
+                    let params: std::collections::HashMap<_, _> = url.query_pairs().collect();
                     if let Some(code) = params.get("code") {
                         if let Some(returned_state) = params.get("state") {
                             if *returned_state == expected_state {
@@ -275,11 +253,10 @@ pub async fn login() -> Result<TokenStore> {
     handler_handle.abort();
 
     // Extract captured data
-    let firebase = firebase_data
-        .lock()
-        .await
-        .take()
-        .context("Firebase idToken not captured — signInWithPhoneNumber may not have completed")?;
+    let firebase =
+        firebase_data.lock().await.take().context(
+            "Firebase idToken not captured — signInWithPhoneNumber may not have completed",
+        )?;
 
     let code = auth_code
         .lock()
@@ -300,8 +277,10 @@ pub async fn login() -> Result<TokenStore> {
         .await
         .context("Failed to exchange auth code")?;
 
-    let rema_body: serde_json::Value =
-        resp.json().await.context("Failed to parse token response")?;
+    let rema_body: serde_json::Value = resp
+        .json()
+        .await
+        .context("Failed to parse token response")?;
     let rema = RemaTokens {
         access_token: rema_body["access_token"]
             .as_str()

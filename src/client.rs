@@ -38,9 +38,8 @@ pub struct Client {
 impl Client {
     /// Create an authenticated client. Loads tokens and refreshes if needed.
     pub async fn new() -> Result<Self> {
-        let mut tokens = TokenStore::load().context(
-            "Not logged in. Run `rema auth login` first.",
-        )?;
+        let mut tokens =
+            TokenStore::load().context("Not logged in. Run `rema auth login` first.")?;
         let http = reqwest::Client::new();
 
         // Ensure device_id exists
@@ -117,10 +116,7 @@ impl Client {
 
     /// Force-refresh the Firebase token, update tokens.json, and rebuild headers.
     async fn force_refresh_firebase(&mut self) -> Result<()> {
-        let tokens = self
-            .tokens
-            .as_mut()
-            .context("No tokens to refresh")?;
+        let tokens = self.tokens.as_mut().context("No tokens to refresh")?;
         let firebase = tokens
             .firebase
             .as_ref()
@@ -286,11 +282,7 @@ impl Client {
         self.handle_json_response(resp, path).await
     }
 
-    async fn handle_json_response(
-        &self,
-        resp: reqwest::Response,
-        path: &str,
-    ) -> Result<Value> {
+    async fn handle_json_response(&self, resp: reqwest::Response, path: &str) -> Result<Value> {
         let status = resp.status();
         let body_text = resp.text().await.unwrap_or_default();
 

@@ -1,9 +1,9 @@
-use anyhow::{Context, Result};
-use chrono::Utc;
-use uuid::Uuid;
 use crate::cli::ItemsCommands;
 use crate::client::{ApiGroup, Client};
 use crate::output::Output;
+use anyhow::{Context, Result};
+use chrono::Utc;
+use uuid::Uuid;
 
 fn event_envelope(data: serde_json::Value) -> serde_json::Value {
     serde_json::json!({

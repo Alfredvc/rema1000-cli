@@ -34,9 +34,13 @@ impl Output {
             }
             None => {
                 if io::stdout().is_terminal() {
-                    anyhow::bail!("Binary output detected on TTY. Use --output <file> or pipe to a file.");
+                    anyhow::bail!(
+                        "Binary output detected on TTY. Use --output <file> or pipe to a file."
+                    );
                 }
-                io::stdout().write_all(data).context("Failed to write to stdout")?;
+                io::stdout()
+                    .write_all(data)
+                    .context("Failed to write to stdout")?;
             }
         }
         Ok(())
@@ -136,10 +140,13 @@ mod tests {
             "value": [{"id": 1, "name": "a"}, {"id": 2, "name": "b"}]
         });
         let filtered = output.filter_fields(value);
-        assert_eq!(filtered, json!({
-            "metadata": {"version": "v1"},
-            "value": [{"id": 1}, {"id": 2}]
-        }));
+        assert_eq!(
+            filtered,
+            json!({
+                "metadata": {"version": "v1"},
+                "value": [{"id": 1}, {"id": 2}]
+            })
+        );
     }
 
     #[test]

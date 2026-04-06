@@ -1,8 +1,8 @@
-use anyhow::Result;
 use crate::cli::AuthCommands;
 use crate::client::Client;
 use crate::config::TokenStore;
 use crate::output::Output;
+use anyhow::Result;
 
 pub async fn run(cmd: &AuthCommands, _client: &mut Client, output: &Output) -> Result<()> {
     match cmd {

@@ -93,7 +93,8 @@ impl TokenStore {
         let Some(saved_at) = self.saved_at_time() else {
             return true;
         };
-        let expires_at = saved_at + chrono::Duration::seconds(firebase.expires_in - REFRESH_MARGIN_SECS);
+        let expires_at =
+            saved_at + chrono::Duration::seconds(firebase.expires_in - REFRESH_MARGIN_SECS);
         Utc::now() >= expires_at
     }
 
@@ -104,7 +105,8 @@ impl TokenStore {
         let Some(saved_at) = self.saved_at_time() else {
             return true;
         };
-        let expires_at = saved_at + chrono::Duration::seconds(rema.expires_in - REFRESH_MARGIN_SECS);
+        let expires_at =
+            saved_at + chrono::Duration::seconds(rema.expires_in - REFRESH_MARGIN_SECS);
         Utc::now() >= expires_at
     }
 
