@@ -1,7 +1,8 @@
 use anyhow::Result;
-use crate::client::Client;
+use crate::client::{ApiGroup, Client};
 use crate::output::Output;
 
-pub async fn run(_client: &mut Client, _output: &Output) -> Result<()> {
-    todo!()
+pub async fn run(client: &mut Client, output: &Output) -> Result<()> {
+    let resp = client.get("/v1/bella/version", ApiGroup::Bella).await?;
+    output.print_json(&resp)
 }
