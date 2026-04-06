@@ -70,6 +70,20 @@ impl Client {
             tokens.save()?;
         }
 
+        // Refresh REMA token if expired
+        if tokens.is_rema_expired() {
+            let rema = tokens
+                .rema
+                .as_ref()
+                .context("No REMA tokens. Run `rema auth login` to re-authenticate.")?;
+            let new_rema = auth::refresh_rema_token(&http, &rema.refresh_token)
+                .await
+                .context("REMA token refresh failed. Run `rema auth login` to re-authenticate.")?;
+            tokens.rema = Some(new_rema);
+            tokens.update_saved_at();
+            tokens.save()?;
+        }
+
         Ok(Client {
             http,
             tokens: Some(tokens),

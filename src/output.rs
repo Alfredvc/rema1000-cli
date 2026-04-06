@@ -22,11 +22,6 @@ impl Output {
         Ok(())
     }
 
-    pub fn print_error(&self, msg: &str) {
-        let error_json = serde_json::json!({"error": msg});
-        eprintln!("{}", serde_json::to_string(&error_json).unwrap());
-    }
-
     pub fn write_binary(&self, data: &[u8], output_path: Option<&str>) -> Result<()> {
         match output_path {
             Some(path) => {
