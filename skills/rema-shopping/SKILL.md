@@ -27,18 +27,21 @@ Themes: `RED`, `BLUE`, `PURPLE` (default `BLUE`). The response includes the new 
 ## Step 3: Search for Products
 
 ```bash
-rema articles search "kyllingfilet" --rows 5 --json --fields gtin,name,description,storeAreaNumber
+rema articles search "kyllingfilet" --rows 5 --json --fields gtin,salesVariantDescription,packingSize,merchStructureIDLevel2
 ```
 
 Key fields in results:
 - `gtin` — Barcode identifier, use this when adding items for precise matching
-- `name` — Product name
-- `description` — Size/weight (e.g., "1000 G")
-- `storeAreaNumber` — Store area for grouping items by aisle
+- `salesVariantDescription` — Product display name (e.g., "Kyllingfilet Naturell 1000G Solvinge")
+- `packingSize` — Package size (e.g., "1000 G") — use as `--description`
+- `merchStructureIDLevel2` — **Store area/aisle code** — REQUIRED as `--store-area` when adding the item
 
 ## Step 4: Add Items to List
 
 **With product details (preferred — enables aisle grouping and product matching):**
+
+`--store-area` is **required** for GTIN-linked items. Use the `merchStructureIDLevel2` value from the article search result. Without it, the item is placed in aisle 0 and the app's aisle-grouping feature breaks.
+
 ```bash
 rema items add <list-id> "Kyllingfilet" --gtin 7057370030369 --description "1000 G" --store-area 11
 ```
@@ -50,7 +53,7 @@ rema items add <list-id> "Bananer"
 
 **With quantity:**
 ```bash
-rema items add <list-id> "Melk" --gtin 7038010009457 --quantity 2
+rema items add <list-id> "Melk" --gtin 7038010009457 --description "1 L" --store-area <merchStructureIDLevel2> --quantity 2
 ```
 
 ## Step 5: View List Contents
@@ -111,8 +114,8 @@ rema lists delete <list-id>
 ## Tips
 
 - Always search with `rema articles search` before adding items if you want GTIN-linked items. GTIN-linked items show product images and enable aisle grouping in the app.
+- **Always pass `--store-area <merchStructureIDLevel2>` when adding GTIN-linked items.** Omitting it defaults to `0`, which breaks aisle grouping in the app.
 - Use `--fields` aggressively — list responses can be large. For a quick overview: `--fields id,name,state`.
-- Use `--store-area` from article search results to group items by store aisle.
 - Item states are `Active` (not checked) and `Inactive` (checked off).
 - `items clear` only removes `Inactive` items — use it after shopping to clean up.
 - `items activate` resets all items to `Active` — use it to reuse a list for the next shopping trip.
