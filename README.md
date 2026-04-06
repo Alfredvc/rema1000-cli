@@ -19,22 +19,8 @@ Single Rust binary. JSON output. Auto token refresh.
 
 ## Installation
 
-**Install latest release (recommended):**
-
 ```bash
 curl -sfL https://raw.githubusercontent.com/Alfredvc/rema1000-cli/main/install.sh | bash
-```
-
-Installs to `~/.local/bin` by default. Override with `REMA_INSTALL_DIR`:
-
-```bash
-curl -sfL https://raw.githubusercontent.com/Alfredvc/rema1000-cli/main/install.sh | REMA_INSTALL_DIR=/usr/local/bin bash
-```
-
-**Build from source:**
-
-```bash
-cargo install --path .
 ```
 
 Requires Chrome or Chromium installed for `auth login`.
@@ -122,32 +108,3 @@ See [AGENTS.md](AGENTS.md) for the agent-specific command reference.
 - Errors: `{"error": "message"}` to stderr, exit code 1
 - Binary (images): raw bytes to stdout or `--output <file>`
 - TTY: pretty-printed JSON; piped: compact JSON
-
-## Development
-
-```bash
-git clone https://github.com/Alfredvc/rema1000-cli.git
-cd rema1000-cli
-cargo build
-```
-
-Install the pre-commit hook to catch issues before pushing:
-
-```bash
-cat > .git/hooks/pre-commit << 'EOF'
-#!/bin/sh
-cargo fmt --check && cargo test 2>&1
-EOF
-chmod +x .git/hooks/pre-commit
-```
-
-### Releasing
-
-Tag a version to trigger the release workflow:
-
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
-
-This builds cross-platform binaries (Linux x86_64/aarch64, macOS x86_64/aarch64) and creates a GitHub Release with the assets.
