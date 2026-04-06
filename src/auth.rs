@@ -28,11 +28,10 @@ pub async fn refresh_firebase_token(
 ) -> Result<FirebaseTokens> {
     let resp = http
         .post(format!("{}?key={}", FIREBASE_TOKEN_URL, FIREBASE_API_KEY))
-        .header("Content-Type", "application/x-www-form-urlencoded")
-        .body(format!(
-            "grant_type=refresh_token&refresh_token={}",
-            refresh_token
-        ))
+        .form(&[
+            ("grant_type", "refresh_token"),
+            ("refresh_token", refresh_token),
+        ])
         .send()
         .await
         .context("Failed to refresh Firebase token")?;
@@ -68,11 +67,11 @@ pub async fn refresh_firebase_token(
 pub async fn refresh_rema_token(http: &reqwest::Client, refresh_token: &str) -> Result<RemaTokens> {
     let resp = http
         .post(TOKEN_URL)
-        .header("Content-Type", "application/x-www-form-urlencoded")
-        .body(format!(
-            "client_id={}&grant_type=refresh_token&refresh_token={}",
-            CLIENT_ID, refresh_token
-        ))
+        .form(&[
+            ("client_id", CLIENT_ID),
+            ("grant_type", "refresh_token"),
+            ("refresh_token", refresh_token),
+        ])
         .send()
         .await
         .context("Failed to refresh REMA token")?;
@@ -268,11 +267,13 @@ pub async fn login() -> Result<TokenStore> {
     let http = reqwest::Client::new();
     let resp = http
         .post(TOKEN_URL)
-        .header("Content-Type", "application/x-www-form-urlencoded")
-        .body(format!(
-            "client_id={}&code={}&code_verifier={}&grant_type=authorization_code&redirect_uri={}",
-            CLIENT_ID, code, verifier, REDIRECT_URI
-        ))
+        .form(&[
+            ("client_id", CLIENT_ID),
+            ("code", &code),
+            ("code_verifier", &verifier),
+            ("grant_type", "authorization_code"),
+            ("redirect_uri", REDIRECT_URI),
+        ])
         .send()
         .await
         .context("Failed to exchange auth code")?;

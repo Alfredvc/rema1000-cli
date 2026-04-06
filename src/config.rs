@@ -63,10 +63,24 @@ impl TokenStore {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)
                 .with_context(|| format!("Failed to create {}", parent.display()))?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700))
+                    .with_context(|| {
+                        format!("Failed to set permissions on {}", parent.display())
+                    })?;
+            }
         }
         let data = serde_json::to_string_pretty(self).context("Failed to serialize tokens")?;
-        std::fs::write(path, data)
+        std::fs::write(path, &data)
             .with_context(|| format!("Failed to write {}", path.display()))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
+                .with_context(|| format!("Failed to set permissions on {}", path.display()))?;
+        }
         Ok(())
     }
 
