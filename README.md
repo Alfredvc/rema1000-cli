@@ -1,6 +1,19 @@
-# rema
+<div align="center">
 
-CLI for the REMA 1000 API. Designed for AI agent consumption.
+<img src="rema1000.png" alt="rema — CLI for the REMA 1000 API" width="800" />
+
+<br />
+
+**CLI for the REMA 1000 API. Designed for AI agent consumption.**
+
+Single Rust binary. JSON output. Auto token refresh.
+
+[![Built with Rust](https://img.shields.io/badge/built%20with-Rust-dea584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![Built for AI Agents](https://img.shields.io/badge/built%20for-AI%20agents-blue?style=flat-square&logo=dependabot)](AGENTS.md)
+
+</div>
+
+---
 
 ## Installation
 
@@ -70,6 +83,22 @@ rema items activate 29D9D5F0-99C0-4EA4-9452-ED1D5F95AC6C
 |------|-------------|
 | `--json` | Force compact JSON output |
 | `--fields f1,f2` | Filter output to specific fields |
+
+## Agent Skills
+
+Install skills for AI coding agents (Claude Code, Cursor, Gemini CLI, etc.):
+
+```bash
+npx skills add Alfredvc/rema1000-cli
+```
+
+Available skills:
+
+- **rema-shared** — Authentication, output format, error handling, ID formats
+- **rema-shopping** — Shopping list management: create lists, search products, add/manage items
+- **rema-discovery** — Browse offers, weekly campaigns, find stores, view transactions
+
+See [AGENTS.md](AGENTS.md) for the agent-specific command reference.
 
 ## Output
 
