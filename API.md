@@ -670,6 +670,8 @@ Days with `"Opens": "00:00"` and `"Closes": "00:00"` are closed. Multiple days w
 
 ## 14. Transaction History
 
+### Transaction Headers
+
 Get the user's purchase transaction headers and bonus/discount totals.
 
 ```
@@ -688,6 +690,78 @@ GET /v1/bella/transaction/v2/heads
   "transactions": []
 }
 ```
+
+### Transaction Line Items
+
+Get line items (products purchased) and payment breakdown for a single transaction.
+
+```
+GET /v1/bella/transaction/v2/rows/{transactionId}
+```
+
+**Auth required:** Yes
+
+### Path Parameters
+
+| Parameter | Type | Description |
+|---|---|---|
+| `transactionId` | integer | Transaction ID. Obtained from `member.lastTransaction` on `GET /bella/v2/customers`, or from an entry in `GET /v1/bella/transaction/v2/heads`. |
+
+**Response 200:**
+```json
+{
+  "bonusPointsTotal": 115,
+  "bonusPointsTotalDecimal": 115.82,
+  "bonusPointsBasedOnReceipt": 0,
+  "rows": [
+    {
+      "productCode": "10103680002",
+      "productDescription": "COCA-COLA UTEN SUKKER 1.5L 4PK",
+      "prodtxt1": "Coca-Cola Uten Sukker 1.5L 4Pk",
+      "prodtxt2": "4X1,5 L 4Pk",
+      "prodtxt3": "7090000248123",
+      "productGroupCode": "151010",
+      "productGroupDescription": "BRUS (STOR)",
+      "bonusBased": true,
+      "pieces": 1,
+      "amount": 91.9,
+      "amountWithoutDeposit": 79.9,
+      "discount": 0.0,
+      "volume": 1.0,
+      "unit": "EA",
+      "deposit": 12.0,
+      "unitPrice": 91.9,
+      "bonusPoints": 0,
+      "bonusPointsDecimal": 0
+    }
+  ],
+  "transactionPayments": [
+    { "meansOfPaymentDesc": "Rounding", "amount": 0.0 },
+    { "meansOfPaymentDesc": "CreditDebit", "amount": 1147.49 }
+  ]
+}
+```
+
+### Row Fields
+
+| Field | Type | Description |
+|---|---|---|
+| `productCode` | string | Internal SKU |
+| `productDescription` | string | Upper-case description from till receipt |
+| `prodtxt1`–`prodtxt3` | string | Optional display text; `prodtxt3` is the GTIN when known |
+| `productGroupCode` / `productGroupDescription` | string | Product category |
+| `bonusBased` | bool | Whether the row earns bonus |
+| `pieces` | number | Count of discrete items |
+| `amount` | number | Charged amount including deposit (NOK) |
+| `amountWithoutDeposit` | number | Charged amount excluding `deposit` |
+| `discount` | number | Discount applied (NOK) |
+| `volume` | number | Quantity in `unit` (weight for `Kg`, else `1.0`) |
+| `unit` | string | `EA` for each-sold items, `Kg` for weight-sold |
+| `deposit` | number | Pant/deposit (NOK) |
+| `unitPrice` | number | Price per `unit` |
+| `bonusPoints` / `bonusPointsDecimal` | number | Bonus earned on this row |
+
+`transactionPayments[*].meansOfPaymentDesc` observed values: `Rounding`, `CreditDebit`.
 
 ---
 
@@ -1205,6 +1279,7 @@ POST /bellaanalytics/analytics/logEvents
 | 12 | GET | `/v1/bella/workplace/search/{query}` | Yes | Bella | Store search by zipcode/number/name |
 | 13 | GET | `/v1/storespublic/{storeNumber}/opening_hours_daily/this_week` | Yes | Stores Public | Weekly opening hours schedule |
 | 14 | GET | `/v1/bella/transaction/v2/heads` | Yes | Bella | Transaction history headers |
+| 14b | GET | `/v1/bella/transaction/v2/rows/{transactionId}` | Yes | Bella | Transaction line items + payments |
 | 15 | PUT | `/v1/bella/campaign` | Yes | Bella | Signal discounts view opened |
 | 16 | GET | `/v1/bella/communication/communicationChoices/scanAndGo/scanAndGo` | Yes | Bella | Scan & Go communication consent |
 | 17 | GET | `/v1/bella/consent/typecode` | Yes | Bella | Consent status by type code |

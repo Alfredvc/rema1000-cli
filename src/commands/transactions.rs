@@ -11,5 +11,10 @@ pub async fn run(cmd: &TransactionsCommands, client: &mut Client, output: &Outpu
                 .await?;
             output.print_json(&resp)
         }
+        TransactionsCommands::Get { transaction_id } => {
+            let path = format!("/v1/bella/transaction/v2/rows/{}", transaction_id);
+            let resp = client.get(&path, ApiGroup::Bella).await?;
+            output.print_json(&resp)
+        }
     }
 }

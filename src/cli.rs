@@ -161,6 +161,11 @@ pub enum StoresCommands {
 pub enum TransactionsCommands {
     /// Transaction history headers
     List,
+    /// Get line items for a single transaction
+    Get {
+        /// Transaction ID (from `customer get` → `member.lastTransaction`, or `transactions list`)
+        transaction_id: i64,
+    },
 }
 
 #[derive(Subcommand)]

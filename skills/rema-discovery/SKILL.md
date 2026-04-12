@@ -78,11 +78,23 @@ Both are returned by `stores search`.
 
 ## View Transaction History
 
+**List recent transactions (store, date, totals, payments):**
 ```bash
 rema transactions list --json
 ```
+Returns headers including `transactions[].id`, `storeName`, `purchaseDate`, `amount`, `bonusPoints`, and `transactionPayments[]`. This is enough for most receipt-metadata queries.
 
-Returns transaction history headers (store, date, amounts).
+**Fetch line items (products purchased) for one transaction:**
+```bash
+rema transactions get <transaction-id> --json
+```
+
+The `get` response contains:
+- `rows[]` — each purchased line with `productDescription`, `unitPrice`, `amount`, `pieces`, `volume`/`unit` (`EA` or `Kg`), `deposit`, `discount`, and bonus earned. `prodtxt3` is the GTIN when known.
+- `transactionPayments[]` — payment breakdown (duplicated from `list`).
+- `bonusPointsTotal` / `bonusPointsTotalDecimal` — bonus earned on this transaction.
+
+Only call `get` when you need line items — `list` already has store/date/totals/payments.
 
 ## View Product Images
 

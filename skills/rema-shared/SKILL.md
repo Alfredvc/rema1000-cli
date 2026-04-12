@@ -49,7 +49,7 @@ Always use `--json` when parsing output programmatically. Use `--fields` to mini
 | `campaigns` | `list` | Yes |
 | `articles` | `search`, `image` | Yes |
 | `stores` | `get`, `search`, `hours` | Yes |
-| `transactions` | `list` | Yes |
+| `transactions` | `list`, `get` | Yes |
 | `lists` | `list`, `get`, `create`, `delete`, `share`, `image` | Yes |
 | `items` | `add`, `update`, `delete`, `clear`, `activate` | Yes |
 
@@ -70,3 +70,4 @@ If you receive an auth error, run `rema auth status` to check token state. Token
 - **Store workplace IDs:** Numeric strings (e.g., `1011141087892`)
 - **Store numbers:** Short numeric (e.g., `3198`)
 - **GTINs (barcodes):** 13-digit numeric strings (e.g., `7057370030369`)
+- **Transaction IDs:** Long integers (e.g., `1011726206912`). Source: `rema transactions list` → `transactions[].id`.

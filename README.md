@@ -62,6 +62,7 @@ rema stores hours 3198
 
 # Transactions
 rema transactions list
+rema transactions get 1011726206912
 
 # Shopping lists
 rema lists list

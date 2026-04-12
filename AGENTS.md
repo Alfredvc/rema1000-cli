@@ -38,7 +38,8 @@ All commands output JSON to stdout. Errors go to stderr as `{"error": "..."}`.
 | `rema stores get <workplace-id>` | Yes | Store details |
 | `rema stores search <query>` | Yes | Search stores |
 | `rema stores hours <store-number>` | Yes | Weekly opening hours |
-| `rema transactions list` | Yes | Transaction history |
+| `rema transactions list` | Yes | Transaction history headers |
+| `rema transactions get <transaction-id>` | Yes | Line items + payments for one transaction |
 | `rema lists list` | Yes | All shopping lists |
 | `rema lists get <list-id>` | Yes | List with items |
 | `rema lists image <list-id> [--output file]` | Yes | List custom image (binary) |
