@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="rema1000.png" alt="rema — CLI for the REMA 1000 API" width="800" />
+<img src="rema1000.jpg" alt="rema — CLI for the REMA 1000 API" width="800" />
 
 <br />
 
@@ -24,6 +24,22 @@ curl -sfL https://raw.githubusercontent.com/Alfredvc/rema1000-cli/main/install.s
 ```
 
 Requires Chrome or Chromium installed for `auth login`.
+
+## Agent Skills
+
+Install skills for AI coding agents (Claude Code, Cursor, Gemini CLI, etc.):
+
+```bash
+npx skills add Alfredvc/rema1000-cli
+```
+
+Available skills:
+
+- **rema-shared** — Authentication, output format, error handling, ID formats
+- **rema-shopping** — Shopping list management: create lists, search products, add/manage items
+- **rema-discovery** — Browse offers, weekly campaigns, find stores, view transactions
+
+See [AGENTS.md](AGENTS.md) for the agent-specific command reference.
 
 ## Authentication
 
@@ -86,22 +102,6 @@ rema items activate 29D9D5F0-99C0-4EA4-9452-ED1D5F95AC6C
 |------|-------------|
 | `--json` | Force compact JSON output |
 | `--fields f1,f2` | Filter output to specific fields |
-
-## Agent Skills
-
-Install skills for AI coding agents (Claude Code, Cursor, Gemini CLI, etc.):
-
-```bash
-npx skills add Alfredvc/rema1000-cli
-```
-
-Available skills:
-
-- **rema-shared** — Authentication, output format, error handling, ID formats
-- **rema-shopping** — Shopping list management: create lists, search products, add/manage items
-- **rema-discovery** — Browse offers, weekly campaigns, find stores, view transactions
-
-See [AGENTS.md](AGENTS.md) for the agent-specific command reference.
 
 ## Output
 

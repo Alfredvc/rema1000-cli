@@ -3,6 +3,7 @@ name = "rema"
 version = "0.2.0"
 edition = "2021"
 description = "CLI for the REMA 1000 API"
+license = "MIT"
 
 [dependencies]
 anyhow = "1"
